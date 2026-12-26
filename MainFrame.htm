@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=8">
+<meta http-equiv="Content-Type" content="text/html; charset=big5" />
+<title>股市資訊網</title>
+<link href="/CustomerPage/CSS/Style_Main.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="/CustomerPage/JS/Main.js"></script>
+<script language="JavaScript" src="/z/js/jsFunction.js"></script>
+<script language="JavaScript" src="/z/js/mdj.js"></script>
+
+<script type="text/javascript" src="/w/js/jquery-latest.djjs"></script>
+<link rel="stylesheet" href="/w/js/jquery-ui.css">
+
+<script type="text/javascript" src="/W/js/CheckMsgDate.js"></script>
+
+<script language="JavaScript">
+<!--
+CheckMenu(11, '');
+// -->
+</script>
+</head>
+
+<body>
+<div id="Container">
+
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td width="14" align="left" valign="top" background="/CustomerPage/images/Main_Left.gif" style="background-repeat:repeat-y"><img src="/CustomerPage/images/Main_TOP_Left.gif" width="14" height="237"></td>
+<td width="100%" align="left" valign="top" background="/CustomerPage/images/Main_TOP_Main.gif" style="background-repeat:repeat-x">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	<tr>
+	<td align="left" valign="top">
+		<div id="Main">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+		<tr>
+		<td align="left" valign="top">
+			<div id="NEWTitle_01">
+			<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+			<td align="center" valign="middle" class="NEWSTitle_at">最新新聞</td>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','none','DIV');MM_changeProp('NEWTitle_02','','style.display','block','DIV');MM_changeProp('NEWTitle_03','','style.display','none','DIV');MM_goToURL('News_iframe','/z/zf/botnews_2.djhtm');return document.MM_returnValue" ><a href="javascript;">重點新聞</a></td>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','none','DIV');MM_changeProp('NEWTitle_02','','style.display','none','DIV');MM_changeProp('NEWTitle_03','','style.display','block','DIV');MM_goToURL('News_iframe','/z/zf/botnews_3.djhtm');return document.MM_returnValue" > <a href="javascript;">個股新聞</a> </td>
+			</tr>
+			</table>
+			</div>
+			<div id="NEWTitle_02" style="display:none">
+			<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','block','DIV');MM_changeProp('NEWTitle_02','','style.display','none','DIV');MM_changeProp('NEWTitle_03','','style.display','none','DIV');MM_goToURL('News_iframe','/z/zf/botnews_1.djhtm');return document.MM_returnValue" > <a href="javascript;">最新新聞</a> </td>
+			<td align="center" valign="middle" class="NEWSTitle_at">重點新聞</td>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','none','DIV');MM_changeProp('NEWTitle_02','','style.display','none','DIV');MM_changeProp('NEWTitle_03','','style.display','block','DIV');MM_goToURL('News_iframe','/z/zf/botnews_3.djhtm');return document.MM_returnValue" > <a href="javascript;">個股新聞</a> </td>
+			</tr>
+			</table>
+			</div>
+			<div id="NEWTitle_03" style="display:none">
+			<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','block','DIV');MM_changeProp('NEWTitle_02','','style.display','none','DIV');MM_changeProp('NEWTitle_03','','style.display','none','DIV');MM_goToURL('News_iframe','/z/zf/botnews_1.djhtm');return document.MM_returnValue" > <a href="javascript;">最新新聞</a> </td>
+			<td align="center" valign="middle" class="NEWSTitle" style="cursor:pointer;" onmousedown="MM_changeProp('NEWTitle_01','','style.display','none','DIV');MM_changeProp('NEWTitle_02','','style.display','block','DIV');MM_changeProp('NEWTitle_03','','style.display','none','DIV');MM_goToURL('News_iframe','/z/zf/botnews_2.djhtm');return document.MM_returnValue" > <a href="javascript;">重點新聞</a> </td>
+			<td align="center" valign="middle" class="NEWSTitle_at">個股新聞</td>
+			</tr>
+			</table>
+			</div>
+		</td>
+		</tr>
+		<tr>
+		<td align="left" valign="top">
+			<iframe src="/z/zf/botnews_1.djhtm" id="News_iframe" name="News_iframe" frameborder="0" scrolling="no" width="100%" allowtransparency="true" style="display:block;"></iframe><BR>
+		</td>
+		</tr>
+		</table>
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+		<td>
+			<div class="CC_Title">快速選股</div>
+		</td>
+		</tr>
+		<tr>
+		<td>
+			<table width="100%" border="0" cellpadding="0" cellspacing="1" class="SelectFund">
+			<tr class="SF_Odd">
+			<td width="20%" align="center" class="SelectFund_Title">市場面</td>
+			<td width="20%"><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=1&b=1');">股價選股</a></td>
+			<td width="20%"><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=1&b=2');">漲跌幅選股</a></td>
+			<td width="20%"><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=1&b=3');">成交量選股</a></td>
+			<td width="20%"><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=1&b=4');">主力進出買賣超</a></td>
+			</tr>
+			<tr class="SF_Outer">
+			<td align="center" class="SelectFund_Title">基本面</td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=2&b=3');">EPS選股</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=2&b=4');">本益比選股</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=2&b=5');">營收選股</a></td>
+			<td>&nbsp;</td>
+			</tr>
+			<tr class="SF_Odd">
+			<td align="center" class="SelectFund_Title">技術面</td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=3&b=1');">RSI</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=3&b=2');">KD</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=3&b=3');">MA</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=3&b=5');">MACD</a></td>
+			</tr>
+			<tr class="SF_Outer">
+			<td align="center" class="SelectFund_Title">籌碼面</td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=4&b=1');">融資融券</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=4&b=2');">外資買賣超</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=4&b=4');">投信買賣超</a></td>
+			<td>&nbsp;</td>
+			</tr>
+			<tr class="SF_Odd">
+			<td align="center" class="SelectFund_Title">財務面</td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=5&b=2');">AOE</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=5&b=3');">ROE</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=5&b=4');">毛利率</a></td>
+			<td><a href="javascript:goChgMainFrameUrl('/z/zk/zk0/zkmain.djhtm?a=5&b=6');">負債比</a></td>
+			</tr>
+			</table>
+		</td>
+		</tr>
+		</table>
+		</div>
+	</td>
+	<td align="right" valign="top">
+		<div class="RightBlock">
+		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+		<td width="8" align="left" valign="top"><img src="/CustomerPage/images/Right_TOP_Left.gif" width="8" height="36" /></td>
+		<td width="100%" align="left" valign="top" background="/CustomerPage/images/Right_TOP_Main.gif" bgcolor="#FFFFFF" style="background-repeat:repeat-x">
+			<div id="RightMarket_Category_01" style="display:">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr>
+			<td align="left" valign="top">
+				<table border="0" cellspacing="0" cellpadding="0">
+				<tr>
+				<td class="RM_Category_at">大盤走勢</td>
+				<td class="RM_Category"  onmousedown="MM_changeProp('RightMarket_Category_01','','style.display','none','DIV');MM_changeProp('RightMarket_Category_02','','style.display','block','DIV');MM_goToURL('RightMarket_iframe','/w/wa01F.asp?a=2');return document.MM_returnValue"><a href="javascript;">金融行情</a></td>
+				</tr>
+				</table>
+			</td>
+			</tr>
+			</table>
+			</div>
+			<div id="RightMarket_Category_02" style="display:none">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr>
+			<td align="left" valign="top">
+				<table border="0" cellspacing="0" cellpadding="0">
+				<tr>
+				<td class="RM_Category" onmousedown="MM_changeProp('RightMarket_Category_01','','style.display','block','DIV');MM_changeProp('RightMarket_Category_02','','style.display','none','DIV');MM_goToURL('RightMarket_iframe','/w/wa01F.asp?a=1');return document.MM_returnValue"><a href="javascript;">大盤走勢</a></td>
+				<td class="RM_Category_at">金融行情</td>
+				</tr>
+				</table>
+			</td>
+			</tr>
+			</table>
+			</div>
+		</td>
+		<td width="8" align="left" valign="top"><img src="/CustomerPage/images/Right_TOP_Right.gif" width="8" height="36" /></td>
+		</tr>
+		<tr>
+		<td align="left" valign="top" background="/CustomerPage/images/Left_Main.gif" style="background-repeat:repeat-y"><img src="/CustomerPage/images/Left_Main.gif" width="8" height="2" /></td>
+		<td width="100%" align="left" valign="top" bgcolor="#FFFFFF"><!---->
+			<iframe src="/w/wa01F.asp?a=1" id="RightMarket_iframe" name="RightMarket_iframe" frameborder="0" scrolling="no" width="100%" allowtransparency="true" style="display:block; height:280px;"></iframe><!---->
+		</td>
+		<td align="left" valign="top" background="/CustomerPage/images/Right_Main.gif" style="background-repeat:repeat-y"><img src="/CustomerPage/images/Right_Main.gif" width="8" height="2" /></td>
+		</tr>
+		<tr>
+		<td colspan="3">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+			<tr>
+			<td width="8"><img src="/CustomerPage/images/Right_Bottom_Left.gif" width="8" height="8" /></td>
+			<td width="100%" background="/CustomerPage/images/Right_Bottom_Main.gif" style="background-repeat:repeat-x"><img src="/CustomerPage/images/Right_Bottom_Main.gif" width="2" height="8" /></td>
+			<td width="8"><img src="/CustomerPage/images/Right_Bottom_Right.gif" width="8" height="8" /></td>
+			</tr>
+			</table>
+		</td>
+		</tr>
+		</table>
+		<br/>&nbsp;<br/>
+		<iframe src="/z/RLinkFrame.htm" id="RLink_iFrame" name="RLink_iFrame" frameborder="0" scrolling="no" width="100%" allowtransparency="true" style="display:block;"></iframe>
+		</div>
+	</td>
+	</tr>
+	</table>
+	<!---->
+    <iframe src="/CustomerPage/Note_Z.html" id="Note_Import_iframe_Z" name="Note_Import_iframe_Z" frameborder="0" scrolling="no" allowTransparency></iframe>
+    <iframe src="/CustomerPage/Footer.html" id="Footer_iframe" name="Footer_iframe" frameborder="0" scrolling="auto" style="width:100%; height:50px"></iframe>
+</td>
+<td width="14" align="left" valign="top" background="/CustomerPage/images/Main_Right.gif" style="background-repeat:repeat-y"><img src="/CustomerPage/images/Main_TOP_Right.gif" width="14" height="237"></td>
+</tr>
+<tr>
+<td align="left" valign="top"><img src="/CustomerPage/images/Main_Bottom_Left.gif" width="14" height="14"></td>
+<td align="left" valign="top" background="/CustomerPage/images/Main_Bottom_Main.gif" style="background-repeat:repeat-x"><img src="/CustomerPage/images/Main_Bottom_Main.gif" width="2" height="14"></td>
+<td align="left" valign="top"><img src="/CustomerPage/images/Main_Bottom_Right.gif" width="14" height="14"></td>
+</tr>
+</table>
+</div>
+
+    <!-- // 銀行公告 @ 顯示截至 108/06/30 使用 Start  -->
+    <div id="bot_Msg" title="公告" role="dialog" tabindex="-1" style="display:none" >
+      為持續提供用戶更安全的網際網路連線環境，本行基金大觀園將於108年5月7日(二)起提升網路傳輸加密等級，僅允許使用TLS 1.2進行連線，請用戶提早確認版本並更新作業系統，以避免屆時無法進行連線。<br/><br/>（更新方式:請於「網際網路選項」之「進階」勾選「使用TLS 1.2」）。
+    </div>
+    <!-- // 銀行公告 @ 顯示截至 108/06/30 使用 End  -->
+
+<script language="JavaScript"><!--
+    $(document).ready(function () {
+				// 銀行公告 @ 顯示截至 108/06/30 使用 Start
+				var s_diffDays2=-1;
+				if ( s_diffDays2 >= 0 ){
+					$( "#bot_Msg" ).dialog({
+						resizable: false,
+						height: "auto",
+						width: 620,
+						modal: true,
+						buttons: {
+							"確定": function() {
+								$( this ).dialog( "close" );
+							}
+						}
+					});
+			}
+	      // 銀行公告 @ 顯示截至 108/06/30 使用 End
+    });
+//--></script>    
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=big5">
+<script language="JavaScript"><!--
+document.writeln('<script language="JavaScript" src="/z/js/jquery.djjs"></script>\n');
+// --></script>
+<script language="JavaScript" src="/z/js/jsFunction.djjs"></script>
+<script language="JavaScript" src="/z/js/isSpecialKind.djjs"></script>
+<script language="JavaScript" src="/z/js/mdj.js"></script>
+<script type="text/javascript" src="/z/js/Applet2Canvas.djjs"></script>
+<script type="text/javascript" src="/z/js/DJWebGraph.djjs"></script>
+<script type="text/javascript" src="/z/js/xml2jsonJS.djjs"></script>
+<script type="text/javascript" src="/z/js/json2xmlJS.djjs"></script>
+<script type="text/javascript" src="/z/js/json2.djjs"></script>
+<script type="text/javascript" src="/z/js/GenUpDownJS.djjs"></script>
+<link rel=stylesheet href="/z/js/mdj.css" type="text/css">
+<title>量大排行</title>
+</head>
+<script language="JavaScript"><!--
+CheckMenu(8, '');
+function chkSetUpMenu(){ 
+	if (typeof(SetUpMenu) == 'function'){
+		SetUpMenu(8,'');
+}
+	else
+		setTimeout(function(){chkSetUpMenu();},5000);
+}
+// --></script>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<div id="SysJustIFRAMEDIV">
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td colspan="3" valign="top" align="left">
+<script language="javascript" src="/z/js/disableselectionjs.djjs"></script>
+<script language="javascript" src="/z/js/SU.js"></script>
+<script language="javascript"><!--
+ chkSetUpMenu();
+//--></script>
+</td></tr>
+<tr><td valign="top" align="left">
+<script language="javascript" src="/z/js/SL.js"></script>
+<script language="javascript"><!--
+ SetLeftMenu(8,'')
+//--></script>
+</td><td valign="top" width="99%">
+<script language="javascript"><!--
+if(typeof(ContentCenterBegin) == 'function'){ 	ContentCenterBegin();
+ } 
+//--></script>
+<form name=otcchk onSubmit="return false;">
+<table border="0">
+<tr><td class="t0" valign="top">
+<table id="oMainTable" class="t01" border="0" cellspacing="1" cellpadding="1">
+<tr id="oScrollHead">
+<td id="oHeadTitle" class="t10" colspan="6">
+<select onChange="MarketChange('BE');" name="M">
+<option value="0-1">上市量大1週以來排行</option>
+<option value="001" selected>上市量大1日排行</option>
+<option value="002">上市量大2日排行</option>
+<option value="003">上市量大3日排行</option>
+<option value="004">上市量大4日排行</option>
+<option value="005">上市量大5日排行</option>
+<option value="010">上市量大10日排行</option>
+<option value="020">上市量大20日排行</option>
+<option value="030">上市量大30日排行</option>
+<option value="1-1">上櫃量大1週以來排行</option>
+<option value="101">上櫃量大1日排行</option>
+<option value="102">上櫃量大2日排行</option>
+<option value="103">上櫃量大3日排行</option>
+<option value="104">上櫃量大4日排行</option>
+<option value="105">上櫃量大5日排行</option>
+<option value="110">上櫃量大10日排行</option>
+<option value="120">上櫃量大20日排行</option>
+<option value="130">上櫃量大30日排行</option>
+</select>&nbsp;
+<script language="JavaScript"><!--
+function MarketChange(Iname)
+{
+document.location = '/z/zg/zg_' + Iname + '_' + parseInt(document.otcchk.M.options[document.otcchk.M.selectedIndex].value.substring(0,1)) + '_' + parseInt(document.otcchk.M.options[document.otcchk.M.selectedIndex].value.substring(1,3)) + '.djhtm';
+}
+// --></script>
+<script language="JavaScript"><!--
+for(i=0;i<document.otcchk.M.length;i++) {
+if(document.otcchk.M.options[i].value == '') {
+document.otcchk.M.selectedIndex = i;
+}
+}
+// --></script>
+<div class="t11">日期：06/18</div>
+</td>
+</tr>
+<tr id="oScrollMenu">
+<td class="t2" id="oFieldsName">名次</td>
+<td class="t2">股票名稱</td>
+<td class="t2">收盤價</td>
+<td class="t2">漲跌</td>
+<td class="t2">漲跌幅</td>
+<td class="t2">成交量</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">1</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('3481')">3481  群創</a></td>
+<td class="t3n1">&nbsp;64.40</td>
+<td class="t3r1">+&nbsp;5.80</td>
+<td class="t3r1">&nbsp;+9.90%</td>
+<td class="t3n1">&nbsp;861,089</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">2</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2409')">2409  友達</a></td>
+<td class="t3n1">&nbsp;28.15</td>
+<td class="t3r1">+&nbsp;1.90</td>
+<td class="t3r1">&nbsp;+7.24%</td>
+<td class="t3n1">&nbsp;828,311</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">3</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00403A')">00403A主動統一升級50</a></td>
+<td class="t3n1">&nbsp;11.03</td>
+<td class="t3r1">+&nbsp;0.28</td>
+<td class="t3r1">&nbsp;+2.60%</td>
+<td class="t3n1">&nbsp;741,910</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">4</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2002')">2002  中鋼</a></td>
+<td class="t3n1">&nbsp;19.10</td>
+<td class="t3r1">+&nbsp;0.35</td>
+<td class="t3r1">&nbsp;+1.87%</td>
+<td class="t3n1">&nbsp;387,667</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">5</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('6116')">6116  彩晶</a></td>
+<td class="t3n1">&nbsp;18.80</td>
+<td class="t3r1">+&nbsp;0.55</td>
+<td class="t3r1">&nbsp;+3.01%</td>
+<td class="t3n1">&nbsp;362,004</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">6</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2344')">2344  華邦電</a></td>
+<td class="t3n1">&nbsp;218.50</td>
+<td class="t3r1">+&nbsp;19.50</td>
+<td class="t3r1">&nbsp;+9.80%</td>
+<td class="t3n1">&nbsp;338,003</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">7</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2303')">2303  聯電</a></td>
+<td class="t3n1">&nbsp;145.50</td>
+<td class="t3r1">+&nbsp;5.50</td>
+<td class="t3r1">&nbsp;+3.93%</td>
+<td class="t3n1">&nbsp;307,999</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">8</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('6770')">6770  力積電</a></td>
+<td class="t3n1">&nbsp;74.20</td>
+<td class="t3r1">+&nbsp;4.00</td>
+<td class="t3r1">&nbsp;+5.70%</td>
+<td class="t3n1">&nbsp;245,700</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">9</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00981A')">00981A主動統一台股增長</a></td>
+<td class="t3n1">&nbsp;31.50</td>
+<td class="t3r1">+&nbsp;0.62</td>
+<td class="t3r1">&nbsp;+2.01%</td>
+<td class="t3n1">&nbsp;244,223</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">10</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00631L')">00631L元大台灣50正2</a></td>
+<td class="t3n1">&nbsp;38.33</td>
+<td class="t3r1">+&nbsp;0.82</td>
+<td class="t3r1">&nbsp;+2.19%</td>
+<td class="t3n1">&nbsp;222,547</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">11</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('1301')">1301  台塑</a></td>
+<td class="t3n1">&nbsp;51.70</td>
+<td class="t3r1">+&nbsp;3.75</td>
+<td class="t3r1">&nbsp;+7.82%</td>
+<td class="t3n1">&nbsp;188,508</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">12</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2408')">2408  南亞科</a></td>
+<td class="t3n1">&nbsp;459.50</td>
+<td class="t3r1">+&nbsp;22.50</td>
+<td class="t3r1">&nbsp;+5.15%</td>
+<td class="t3n1">&nbsp;180,896</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">13</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00919')">00919 群益台灣精選高息</a></td>
+<td class="t3n1">&nbsp;30.81</td>
+<td class="t3r1">+&nbsp;0.46</td>
+<td class="t3r1">&nbsp;+1.52%</td>
+<td class="t3n1">&nbsp;172,963</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">14</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2890')">2890  永豐金</a></td>
+<td class="t3n1">&nbsp;39.80</td>
+<td class="t3r1">+&nbsp;3.45</td>
+<td class="t3r1">&nbsp;+9.49%</td>
+<td class="t3n1">&nbsp;148,015</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">15</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00632R')">00632R元大台灣50反1</a></td>
+<td class="t3n1">&nbsp;10.03</td>
+<td class="t3g1">&nbsp;-0.13</td>
+<td class="t3g1">&nbsp;-1.28%</td>
+<td class="t3n1">&nbsp;143,445</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">16</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('009816')">009816凱基台灣TOP50</a></td>
+<td class="t3n1">&nbsp;15.68</td>
+<td class="t3r1">+&nbsp;0.13</td>
+<td class="t3r1">&nbsp;+0.84%</td>
+<td class="t3n1">&nbsp;137,362</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">17</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('1303')">1303  南亞</a></td>
+<td class="t3n1">&nbsp;139.00</td>
+<td class="t3r1">+&nbsp;12.50</td>
+<td class="t3r1">&nbsp;+9.88%</td>
+<td class="t3n1">&nbsp;134,284</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">18</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2883')">2883  凱基金</a></td>
+<td class="t3n1">&nbsp;30.75</td>
+<td class="t3r1">+&nbsp;0.55</td>
+<td class="t3r1">&nbsp;+1.82%</td>
+<td class="t3n1">&nbsp;127,489</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">19</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00405A')">00405A主動富邦台灣龍耀</a></td>
+<td class="t3n1">&nbsp;9.64</td>
+<td class="t3r1">+&nbsp;0.25</td>
+<td class="t3r1">&nbsp;+2.66%</td>
+<td class="t3n1">&nbsp;126,704</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">20</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2337')">2337  旺宏</a></td>
+<td class="t3n1">&nbsp;169.00</td>
+<td class="t3r1">+&nbsp;7.50</td>
+<td class="t3r1">&nbsp;+4.64%</td>
+<td class="t3n1">&nbsp;126,341</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">21</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('1802')">1802  台玻</a></td>
+<td class="t3n1">&nbsp;71.30</td>
+<td class="t3r1">+&nbsp;2.00</td>
+<td class="t3r1">&nbsp;+2.89%</td>
+<td class="t3n1">&nbsp;121,469</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">22</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2887')">2887  台新新光金</a></td>
+<td class="t3n1">&nbsp;32.45</td>
+<td class="t3g1">&nbsp;-0.15</td>
+<td class="t3g1">&nbsp;-0.46%</td>
+<td class="t3n1">&nbsp;109,574</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">23</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2610')">2610  華航</a></td>
+<td class="t3n1">&nbsp;22.00</td>
+<td class="t3r1">+&nbsp;0.15</td>
+<td class="t3r1">&nbsp;+0.69%</td>
+<td class="t3n1">&nbsp;100,065</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">24</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00991A')">00991A主動復華未來50</a></td>
+<td class="t3n1">&nbsp;20.68</td>
+<td class="t3r1">+&nbsp;0.66</td>
+<td class="t3r1">&nbsp;+3.30%</td>
+<td class="t3n1">&nbsp;98,442</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">25</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2884')">2884  玉山金</a></td>
+<td class="t3n1">&nbsp;35.40</td>
+<td class="t3g1">&nbsp;-0.10</td>
+<td class="t3g1">&nbsp;-0.28%</td>
+<td class="t3n1">&nbsp;98,205</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">26</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2327')">2327  國巨*</a></td>
+<td class="t3n1">&nbsp;1,080.00</td>
+<td class="t3r1">+&nbsp;96.00</td>
+<td class="t3r1">&nbsp;+9.76%</td>
+<td class="t3n1">&nbsp;93,655</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">27</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00918')">00918 大華優利高填息30</a></td>
+<td class="t3n1">&nbsp;32.00</td>
+<td class="t3r1">+&nbsp;0.60</td>
+<td class="t3r1">&nbsp;+1.91%</td>
+<td class="t3n1">&nbsp;90,941</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">28</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('0050')">0050  元大台灣50</a></td>
+<td class="t3n1">&nbsp;107.30</td>
+<td class="t3r1">+&nbsp;1.30</td>
+<td class="t3r1">&nbsp;+1.23%</td>
+<td class="t3n1">&nbsp;78,557</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">29</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00992A')">00992A主動群益科技創新</a></td>
+<td class="t3n1">&nbsp;18.98</td>
+<td class="t3r1">+&nbsp;0.33</td>
+<td class="t3r1">&nbsp;+1.77%</td>
+<td class="t3n1">&nbsp;75,683</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">30</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2892')">2892  第一金</a></td>
+<td class="t3n1">&nbsp;32.60</td>
+<td class="t3r1">+&nbsp;0.10</td>
+<td class="t3r1">&nbsp;+0.31%</td>
+<td class="t3n1">&nbsp;75,198</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">31</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00988A')">00988A主動統一全球創新</a></td>
+<td class="t3n1">&nbsp;22.96</td>
+<td class="t3r1">+&nbsp;0.44</td>
+<td class="t3r1">&nbsp;+1.95%</td>
+<td class="t3n1">&nbsp;74,997</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">32</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('8150')">8150  南茂</a></td>
+<td class="t3n1">&nbsp;104.00</td>
+<td class="t3r1">+&nbsp;9.10</td>
+<td class="t3r1">&nbsp;+9.59%</td>
+<td class="t3n1">&nbsp;73,251</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">33</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2886')">2886  兆豐金</a></td>
+<td class="t3n1">&nbsp;45.50</td>
+<td class="t3r1">+&nbsp;0.40</td>
+<td class="t3r1">&nbsp;+0.89%</td>
+<td class="t3n1">&nbsp;72,606</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">34</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2324')">2324  仁寶</a></td>
+<td class="t3n1">&nbsp;37.75</td>
+<td class="t3r1">+&nbsp;0.45</td>
+<td class="t3r1">&nbsp;+1.21%</td>
+<td class="t3n1">&nbsp;71,745</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">35</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00712')">00712 復華富時不動產</a></td>
+<td class="t3n1">&nbsp;8.60</td>
+<td class="t3g1">&nbsp;-0.09</td>
+<td class="t3g1">&nbsp;-1.04%</td>
+<td class="t3n1">&nbsp;70,456</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">36</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2317')">2317  鴻海</a></td>
+<td class="t3n1">&nbsp;268.50</td>
+<td class="t3g1">&nbsp;-3.50</td>
+<td class="t3g1">&nbsp;-1.29%</td>
+<td class="t3n1">&nbsp;68,996</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">37</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2492')">2492  華新科</a></td>
+<td class="t3n1">&nbsp;561.00</td>
+<td class="t3r1">+&nbsp;19.00</td>
+<td class="t3r1">&nbsp;+3.51%</td>
+<td class="t3n1">&nbsp;68,149</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">38</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2880')">2880  華南金</a></td>
+<td class="t3n1">&nbsp;38.35</td>
+<td class="t3r1">+&nbsp;0.25</td>
+<td class="t3r1">&nbsp;+0.66%</td>
+<td class="t3n1">&nbsp;67,936</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">39</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2618')">2618  長榮航</a></td>
+<td class="t3n1">&nbsp;42.55</td>
+<td class="t3n1">&nbsp;0.00</td>
+</td>
+<td class="t3n1">&nbsp;0.00%</td>
+<td class="t3n1">&nbsp;65,533</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">40</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('6239')">6239  力成</a></td>
+<td class="t3n1">&nbsp;363.50</td>
+<td class="t3r1">+&nbsp;18.50</td>
+<td class="t3r1">&nbsp;+5.36%</td>
+<td class="t3n1">&nbsp;62,259</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">41</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('1605')">1605  華新</a></td>
+<td class="t3n1">&nbsp;39.00</td>
+<td class="t3r1">+&nbsp;0.30</td>
+<td class="t3r1">&nbsp;+0.78%</td>
+<td class="t3n1">&nbsp;61,750</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">42</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2891')">2891  中信金</a></td>
+<td class="t3n1">&nbsp;71.90</td>
+<td class="t3r1">+&nbsp;0.90</td>
+<td class="t3r1">&nbsp;+1.27%</td>
+<td class="t3n1">&nbsp;59,339</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">43</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('00665L')">00665L富邦�琤肭磪囓�2</a></td>
+<td class="t3n1">&nbsp;8.40</td>
+<td class="t3g1">&nbsp;-0.41</td>
+<td class="t3g1">&nbsp;-4.65%</td>
+<td class="t3n1">&nbsp;57,201</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">44</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('6919')">6919  康霈*</a></td>
+<td class="t3n1">&nbsp;109.00</td>
+<td class="t3r1">+&nbsp;9.90</td>
+<td class="t3r1">&nbsp;+9.99%</td>
+<td class="t3n1">&nbsp;53,934</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">45</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('4958')">4958  臻鼎-KY</a></td>
+<td class="t3n1">&nbsp;642.00</td>
+<td class="t3r1">+&nbsp;3.00</td>
+<td class="t3r1">&nbsp;+0.47%</td>
+<td class="t3n1">&nbsp;53,927</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">46</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2449')">2449  京元電子</a></td>
+<td class="t3n1">&nbsp;308.50</td>
+<td class="t3r1">+&nbsp;28.00</td>
+<td class="t3r1">&nbsp;+9.98%</td>
+<td class="t3n1">&nbsp;52,543</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">47</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2834')">2834  臺企銀</a></td>
+<td class="t3n1">&nbsp;17.50</td>
+<td class="t3g1">&nbsp;-0.15</td>
+<td class="t3g1">&nbsp;-0.85%</td>
+<td class="t3n1">&nbsp;51,570</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">48</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2330')">2330  台積電</a></td>
+<td class="t3n1">&nbsp;2,410.00</td>
+<td class="t3r1">+&nbsp;25.00</td>
+<td class="t3r1">&nbsp;+1.05%</td>
+<td class="t3n1">&nbsp;49,982</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">49</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2882')">2882  國泰金</a></td>
+<td class="t3n1">&nbsp;115.50</td>
+<td class="t3r1">+&nbsp;2.00</td>
+<td class="t3r1">&nbsp;+1.76%</td>
+<td class="t3n1">&nbsp;48,383</td>
+</tr>
+<tr>
+<td class="t3n0" id="oAddCheckbox">50</td>
+<td class="t3t1">&nbsp;<a href="javascript:Link2Stk('2353')">2353  宏��</a></td>
+<td class="t3n1">&nbsp;34.40</td>
+<td class="t3g1">&nbsp;-0.60</td>
+<td class="t3g1">&nbsp;-1.71%</td>
+<td class="t3n1">&nbsp;47,935</td>
+</tr>
+</table>
+</td></tr></table>
+</form>
+<script language="JavaScript"><!--
+try {
+ 	if ( typeof(parent.sWhoAmI) !== 'undefined' && typeof(parent.sWhoAmI) !== null) { 
+			if (parent.sWhoAmI == 'SWCF'){
+				parent.sStklistAll='3481,2409,AP00403A,2002,6116,2344,2303,6770,AP00981A,AP00631L,1301,2408,AP00919,2890,AP00632R,AP009816,1303,2883,AP00405A,2337,1802,2887,2610,AP00991A,2884,2327,AP00918,AP0050,AP00992A,2892,AP00988A,8150,2886,2324,AP00712,2317,2492,2880,2618,6239,1605,2891,AP00665L,6919,4958,2449,2834,2330,2882,2353,';
+			}
+		}
+}
+catch (e) {}
+function GoLinktoStk(a) {
+	aStklist = parent.sStklistAll.split(','); 
+	BackUrl = window.location.href ;
+	BackUrl = BackUrl.substring(BackUrl.indexOf('/z/zg/'),BackUrl.indexOf('.djhtm'));
+	window.location.href = '/z/zk/zkf/zkstkinfo.asp?B=' + arrayIndex(aStklist,a) + '&C='+ BackUrl;
+}
+function arrayIndex(ary,Val) {
+	for (k=0;k<ary.length;k++)
+		if (ary[k] == Val) return k;
+			return -1;
+}
+// --></script>
+<script language="javascript"><!--
+if(typeof(ContentCenterEnd) == 'function'){ 	ContentCenterEnd();
+ } 
+//--></script>
+</td><td valign="top" align="right">
+<script language="javascript" src="/z/js/SR.js"></script>
+</td></tr>
+<tr><td colspan="3" valign="top">
+<script language="javascript" src="/z/js/SD.js"></script>
+</td></tr></table>
+</div>
+</body>
+</html>

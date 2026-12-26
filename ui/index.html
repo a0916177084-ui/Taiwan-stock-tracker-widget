@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="台股追蹤 + 智能選股桌面小工具">
+    <title>台股追蹤器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="widget-container" id="mainWidget">
+
+    <!-- ── Title Bar ── -->
+    <header class="titlebar pywebview-drag-region" id="widgetHeader">
+        <div class="logo-area">
+            <span class="material-symbols-rounded logo-icon">trending_up</span>
+            <span class="logo-text">台股追蹤器</span>
+        </div>
+        <div class="controls-area">
+            <button class="control-btn pin-btn active" id="pinBtn" title="固定在最上層">
+                <span class="material-symbols-rounded icon-small">push_pin</span>
+            </button>
+            <button class="control-btn refresh-btn" id="refreshBtn" title="重新整理">
+                <span class="material-symbols-rounded icon-small">refresh</span>
+            </button>
+            <button class="control-btn minimize-btn" id="minimizeBtn" title="最小化">
+                <span class="material-symbols-rounded icon-small">remove</span>
+            </button>
+            <button class="control-btn close-btn" id="closeBtn" title="關閉">
+                <span class="material-symbols-rounded icon-small">close</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ── Tab Bar ── -->
+    <nav class="tab-bar" id="tabBar">
+        <button class="tab-btn active" id="tabWatchlist" data-tab="watchlist">
+            <span class="material-symbols-rounded tab-icon">bookmarks</span>自選股
+        </button>
+        <button class="tab-btn" id="tabScreener" data-tab="screener">
+            <span class="material-symbols-rounded tab-icon">auto_awesome</span>智能選股
+        </button>
+    </nav>
+
+    <!-- ══════════ TAB: 自選股 ══════════ -->
+    <div class="tab-content active" id="panelWatchlist">
+        <main class="content-scrollable">
+            <section class="search-section">
+                <form id="searchForm" class="search-form">
+                    <span class="material-symbols-rounded search-icon">search</span>
+                    <input type="text" id="searchInput"
+                           placeholder="輸入台股代號 (例: 2330, 0050)"
+                           autocomplete="off" required>
+                    <button type="submit" id="searchSubmitBtn" title="新增股票">
+                        <span class="material-symbols-rounded">add</span>
+                    </button>
+                </form>
+                <div class="search-tip">輸入台灣股票代號（系統自動加上 .TW）</div>
+            </section>
+            <section class="watchlist-section">
+                <div id="loadingOverlay" class="loading-overlay">
+                    <div class="spinner"></div>
+                    <div class="loading-text">載入行情中…</div>
+                </div>
+                <div id="emptyState" class="empty-state hidden">
+                    <span class="material-symbols-rounded empty-icon">analytics</span>
+                    <h3>自選股清單為空</h3>
+                    <p>在上方輸入台股代號以開始追蹤</p>
+                </div>
+                <div id="watchlistContainer" class="watchlist-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ══════════ TAB: 智能選股 ══════════ -->
+    <div class="tab-content" id="panelScreener">
+        <div class="screener-wrap">
+
+            <!-- Start Screen -->
+            <div class="screener-start" id="screenerStart">
+                <div class="screener-hero">
+                    <span class="material-symbols-rounded screener-icon">auto_awesome</span>
+                    <h2>智能選股</h2>
+                    <p class="screener-desc">五大面向篩選，逐層顯示符合條件的台股</p>
+                    <div class="screener-criteria">
+                        <span class="criteria-tag">📊 量增排行</span>
+                        <span class="criteria-tag">📉 週線低基期</span>
+                        <span class="criteria-tag">💼 三大法人</span>
+                        <span class="criteria-tag">🏦 財務三表</span>
+                        <span class="criteria-tag">📰 消息面</span>
+                    </div>
+                </div>
+                <button class="run-btn" id="runScreenerBtn">
+                    <span class="material-symbols-rounded">play_arrow</span>
+                    開始自動選股
+                </button>
+            </div>
+
+            <!-- Progress Screen -->
+            <div class="screener-progress hidden" id="screenerProgress">
+                <div class="progress-header">
+                    <span class="material-symbols-rounded prog-spin-icon">autorenew</span>
+                    <span id="progressMsg">準備中…</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progressBarFill" style="width:0%"></div>
+                </div>
+                <ul class="step-list" id="stepList">
+                    <li class="step-item" data-step="1"><span class="step-dot"></span>條件1：單日成交量增加前20名</li>
+                    <li class="step-item" data-step="2"><span class="step-dot"></span>條件2：週線低基期（技術面）</li>
+                    <li class="step-item" data-step="3"><span class="step-dot"></span>條件3：三大法人全面買進（籌碼面）</li>
+                    <li class="step-item" data-step="4"><span class="step-dot"></span>條件4：財務三表交叉比對（財務面）</li>
+                    <li class="step-item" data-step="5"><span class="step-dot"></span>條件5：消息面審查（申報轉讓）</li>
+                </ul>
+            </div>
+
+            <!-- Results: 5 tier columns -->
+            <div class="screener-results hidden" id="screenerResults">
+
+                <!-- Tier 1: 全部5條件 -->
+                <div class="tier-block">
+                    <button class="tier-toggle" data-tier="1">
+                        <span class="tier-badge tier-badge-1">★★★★★</span>
+                        <span class="tier-label">條件 1–5 全符合（最強訊號）</span>
+                        <span class="material-symbols-rounded tier-arrow">expand_more</span>
+                    </button>
+                    <div class="tier-body" id="tierBody1">
+                        <div class="tier-cards" id="tierCards1"></div>
+                        <div class="tier-empty hidden" id="tierEmpty1">今日沒有符合的股票</div>
+                    </div>
+                </div>
+
+                <!-- Tier 2: 條件1–4 -->
+                <div class="tier-block">
+                    <button class="tier-toggle" data-tier="2">
+                        <span class="tier-badge tier-badge-2">★★★★</span>
+                        <span class="tier-label">條件 1–4 符合</span>
+                        <span class="material-symbols-rounded tier-arrow">expand_more</span>
+                    </button>
+                    <div class="tier-body collapsed" id="tierBody2">
+                        <div class="tier-cards" id="tierCards2"></div>
+                        <div class="tier-empty hidden" id="tierEmpty2">今日沒有符合的股票</div>
+                    </div>
+                </div>
+
+                <!-- Tier 3: 條件1–3 -->
+                <div class="tier-block">
+                    <button class="tier-toggle" data-tier="3">
+                        <span class="tier-badge tier-badge-3">★★★</span>
+                        <span class="tier-label">條件 1–3 符合</span>
+                        <span class="material-symbols-rounded tier-arrow">expand_more</span>
+                    </button>
+                    <div class="tier-body collapsed" id="tierBody3">
+                        <div class="tier-cards" id="tierCards3"></div>
+                        <div class="tier-empty hidden" id="tierEmpty3">今日沒有符合的股票</div>
+                    </div>
+                </div>
+
+                <!-- Tier 4: 條件1–2 -->
+                <div class="tier-block">
+                    <button class="tier-toggle" data-tier="4">
+                        <span class="tier-badge tier-badge-4">★★</span>
+                        <span class="tier-label">條件 1–2 符合</span>
+                        <span class="material-symbols-rounded tier-arrow">expand_more</span>
+                    </button>
+                    <div class="tier-body collapsed" id="tierBody4">
+                        <div class="tier-cards" id="tierCards4"></div>
+                        <div class="tier-empty hidden" id="tierEmpty4">今日沒有符合的股票</div>
+                    </div>
+                </div>
+
+                <!-- Tier 5: 條件1 only -->
+                <div class="tier-block">
+                    <button class="tier-toggle" data-tier="5">
+                        <span class="tier-badge tier-badge-5">★</span>
+                        <span class="tier-label">條件 1 符合（量增排行）</span>
+                        <span class="material-symbols-rounded tier-arrow">expand_more</span>
+                    </button>
+                    <div class="tier-body collapsed" id="tierBody5">
+                        <div class="tier-cards" id="tierCards5"></div>
+                        <div class="tier-empty hidden" id="tierEmpty5">今天沒有可以買進的股票</div>
+                    </div>
+                </div>
+
+                <button class="re-run-btn" id="reRunBtn">
+                    <span class="material-symbols-rounded">refresh</span>重新選股
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Detail Panel (slides up) ── -->
+    <section id="detailPanel" class="detail-panel hidden">
+        <header class="detail-header">
+            <button class="back-btn" id="detailBackBtn">
+                <span class="material-symbols-rounded">arrow_back</span>返回列表
+            </button>
+            <div class="detail-actions">
+                <span class="detail-currency" id="detailCurrency">TWD</span>
+            </div>
+        </header>
+        <div class="detail-content">
+            <div class="detail-company-info">
+                <h2 id="detailSymbol">2330.TW</h2>
+                <p id="detailName" class="detail-name">台積電</p>
+            </div>
+            <div class="detail-price-info">
+                <div class="detail-current-price" id="detailPrice">$900.00</div>
+                <div class="detail-change-badge" id="detailChangeBadge">
+                    <span class="material-symbols-rounded badge-icon" id="detailChangeIcon">arrow_drop_up</span>
+                    <span id="detailChangeValue">+10.00 (+1.12%)</span>
+                </div>
+            </div>
+            <div class="chart-controls">
+                <button class="chart-period-btn active" data-period="5d">5天</button>
+                <button class="chart-period-btn" data-period="1mo">1月</button>
+                <button class="chart-period-btn" data-period="3mo">3月</button>
+                <button class="chart-period-btn" data-period="6mo">6月</button>
+                <button class="chart-period-btn" data-period="1y">1年</button>
+            </div>
+            <div class="chart-container">
+                <div id="chartLoadingSpinner" class="chart-spinner hidden">
+                    <div class="spinner-small"></div>
+                </div>
+                <canvas id="detailChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <div id="toastContainer" class="toast-container"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

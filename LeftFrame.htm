@@ -1,0 +1,523 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=8">
+<meta http-equiv="Content-Type" content="text/html; charset=big5">
+<title>股市資訊網:左邊選單</title>
+<link href="/CustomerPage/CSS/Style_Left.css" rel="stylesheet" type="text/css">
+ 
+<script language="JavaScript" src="/z/js/jsFunction.js"></script>
+<script language="JavaScript" src="/z/js/isSpecialKind.djjs"></script>
+ 
+<script type="text/JavaScript"> 
+<!--
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+ 
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+ 
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+ 
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+ 
+var sPID = top.g_PID;
+var sPID2 = top.g_PID2;	//專門給 case 4 & 9 兜URL用
+ 
+//if (sPID == '')
+//	sPID = 11;
+ 
+if (sPID2 == '')
+	sPID2 = '1101';
+ 
+ 
+//== 左邊子選單切換 function == 
+function ShowSubMenu(idx)
+{
+	var tmpS = 'document.getElementById("LSM_' + idx + '")';
+	var sObjID = eval(tmpS);
+ 
+	if ( sObjID.style.display == 'none')
+		sObjID.style.display = 'block';
+	else
+		sObjID.style.display = 'none';
+}
+ 
+function chgURL(sUrl)
+{
+	top.mainFrame.location = '/z/MainFrame.asp?surl=' + DJEnCode(sUrl) ;
+}
+ 
+ 
+//==========================================================================
+ 
+var MenuArray = new Array();
+ 
+function ChangeMenu(varPID)
+{
+	var sID = varPID;
+//	alert (sID);
+	switch(sID)
+	{
+		case '0':  //選股大師
+		case '5':
+		MenuArray = 
+			[
+				["選股大師",
+					[
+						["首頁","javascript:chgURL('/z/zk/zk0/zkHome.djhtm');"],
+						["市場面選股",
+							[	
+								["股價選股","javascript:chgURL('/z/zk/zk0/zkmain_1_1.djhtm');"],
+								["漲跌幅度選股","javascript:chgURL('/z/zk/zk0/zkmain_1_2.djhtm');"],
+								["成交量選股","javascript:chgURL('/z/zk/zk0/zkmain_1_3.djhtm');"],
+								["主力買賣超選股","javascript:chgURL('/z/zk/zk0/zkmain_1_4.djhtm');"]
+							]
+						],				
+						["基本面選股",
+							[	
+								["成立時間選股","javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=1');"],
+								["EPS選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=3');"],
+								["本益比選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=4');"],
+								["營收選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=5');"],
+								["淨值選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=6');"],
+								["總市值選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=7');"],
+								["股本選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=2&b=8');"]
+							]	
+						],
+						["技術面",
+							[	
+								["RSI選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=1');"],
+								["KD選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=2');"],
+								["MA選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=3');"],
+								["MTM選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=4');"],
+								["MACD選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=5');"],
+								["寶塔線選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=3&b=6');"]
+							]
+						],				
+						["籌碼面",
+							[	
+								["融資融券選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=1');"],
+								["外資選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=2');"],
+								["自營商選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=3');"],
+								["投信選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=4');"],
+								["投信選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=5');"],
+								["董監持股比例選股", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=4&b=6');"]
+							]
+						],
+						["財務面",
+							[
+								["存貨與應收帳款", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=1');"],
+								["資產報酬率", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=2');"],
+								["股東權益報酬率", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=3');"],
+								["毛利率", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=4');"],
+								["營業利益", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=5');"],
+								["負債比例", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=5&b=6');"]
+							]
+						],
+						["排行榜",
+							[
+								["收盤價", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=1');"],
+								["成交量", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=2');"],
+								["成交值", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=3');"],
+								["外資買賣超", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=4');"],
+								["自營商資買賣超", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=5');"],
+								["融資融券", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=6');"],
+								["投信買賣超", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=7');"],
+								["主力買超", "javascript:chgURL('/z/zk/zk0/zkmain.djhtm?a=6&b=8');"]
+							]
+						]
+					]
+				]
+			];
+			break;
+		case '1':  //查詢股號/股名
+			break;	
+		case '2':  // 大盤區
+			MenuArray = 
+			[
+				["大盤區",
+					[
+						["資金流向", "javascript:chgURL('/z/zb/zba/zba.djhtm');"],
+						["買賣力分析", "javascript:chgURL('/z/zb/zbb/zbb.djhtm');"],
+						["信用交易", "javascript:chgURL('/z/zb/zbc/zbc.djhtm');"],
+						["法人動向", "javascript:chgURL('/z/zb/zbd/zbd.djhtm');"],
+						["支撐壓力區", "javascript:chgURL('/z/zb/zbe/zbe.djhtm');"],
+						["進場掃描", "javascript:chgURL('/z/zb/zbg/zbg.djhtm?aspid=bot1');"],
+						["大盤Ｋ線圖", "javascript:chgURL('/z/zb/zbh/zbh.djhtm');"],
+						["大盤分時線圖", "javascript:chgURL('/z/zb/zbi/zbi.djhtm');"]
+					]
+				]
+			];
+			break;
+		case '3':  //個股區	
+			MenuArray =
+			[
+				["個股區",
+					[
+						["依產業查詢","javascript:chgURL('/z/zc/zc0/zc0_11.djhtm');"]
+					]
+				]
+			];
+			break;
+		case '4':	//個股區
+			if (!isSpecialKind(sPID2)){
+				MenuArray =
+				[			
+					["個股區",
+						[
+							["所屬產業","javascript:chgURL('/z/zc/zcs/zcs.djhtm?a=" + sPID2 + "');"],
+							["動態報導","javascript:chgURL('/z/zc/zcv/zcv.djhtm?a=" + sPID2 + "&b=E&c=1');"],
+							["個股速覽","javascript:chgURL('/z/zc/zcx/zcx.djhtm?a=" + sPID2 + "');"],
+							["基本分析",
+								[
+									["基本資料","javascript:chgURL('/z/zc/zca/zca.djhtm?a=" + sPID2 + "');"],
+									["股本形成","javascript:chgURL('/z/zc/zcb/zcb.djhtm?a=" + sPID2 + "');"],
+									["股利政策","javascript:chgURL('/z/zc/zcc/zcc.djhtm?a=" + sPID2 + "');"],
+									["經營績效","javascript:chgURL('/z/zc/zcd/zcd.djhtm?a=" + sPID2 + "');"],
+									["獲利能力","javascript:chgURL('/z/zc/zce/zce.djhtm?a=" + sPID2 + "');"],		
+									["轉投資","javascript:chgURL('/z/zc/zcg/zcg.djhtm?a=" + sPID2 + "');"],
+									["營收盈餘","javascript:chgURL('/z/zc/zch/zch.djhtm?a=" + sPID2 + "');"],
+									["重大行事曆","javascript:chgURL('/z/zc/zci/zci.djhtm?a=" + sPID2 + "');"],
+									["產銷組合","javascript:chgURL('/z/zc/zc2/zc2.djhtm?a=" + sPID2 + "&b=1');"]
+								]
+							],
+							["籌碼分析",
+								[
+									["籌碼分佈","javascript:chgURL('/z/zc/zcj/zcj.djhtm?a=" + sPID2 + "');"],
+									//["董監持股","javascript:chgURL('/z/zc/zck/zck.djhtm?a=" + sPID2 + "');"],
+									["法人持股","javascript:chgURL('/z/zc/zcl/zcl.djhtm?a=" + sPID2 + "');"],
+									["集保庫存","javascript:chgURL('/z/zc/zcm/zcm.djhtm?a=" + sPID2 + "');"],
+									["融資融券","javascript:chgURL('/z/zc/zcn/zcn.djhtm?a=" + sPID2 + "');"],
+									["主力進出","javascript:chgURL('/z/zc/zco/zcobot.djhtm?a=" + sPID2 + "');"]
+								]
+							],
+							["財務分析",
+								[
+									["資產負債簡表","javascript:chgURL('/z/zc/zcp/zcp.djhtm?a=" + sPID2 + "');"],
+									["資產負債季表","javascript:chgURL('/z/zc/zcp/zcpa/zcpa.djhtm?a=" + sPID2 + "');"],
+									["資產負債年表","javascript:chgURL('/z/zc/zcp/zcpa/zcpb.djhtm?a=" + sPID2 + "');"],
+									["損益季表","javascript:chgURL('/z/zc/zcq/zcq.djhtm?a=" + sPID2 + "');"],
+									["損益年表","javascript:chgURL('/z/zc/zcq/zcqa/zcqa.djhtm?a=" + sPID2 + "');"],
+									["財務比率季表","javascript:chgURL('/z/zc/zcr/zcr.djhtm?a=" + sPID2 + "');"],
+									["財務比率年表","javascript:chgURL('/z/zc/zcr/zcra/zcra.djhtm?a=" + sPID2 + "');"],
+									["現金流量表","javascript:chgURL('/z/zc/zc3/zc3.djhtm?a=" + sPID2 + "');"]
+								]
+							],
+							["技術分析",
+								[
+									["K線圖","javascript:chgURL('/z/zc/zcw/zcw.djhtm?a=" + sPID2 + "');"],
+									["分價圖","javascript:chgURL('/z/zc/zcw/zcwg/zcwg.djhtm?a=" + sPID2 + "');"]
+								]
+							]
+						]
+					]
+				];
+			}else{
+				MenuArray =
+				[
+					["個股區",
+						[
+							["基本分析",
+								[
+									["基本資料", "javascript:chgURL('/z/zc/zca/zca.djhtm?a=" + sPID2 + "');"],
+									["股利政策", "javascript:chgURL('/z/zc/zcc/zcc.djhtm?a=" + sPID2 + "');"],
+									["重大行事曆", "javascript:chgURL('/z/zc/zci/zci.djhtm?a=" + sPID2 + "');"]
+								]
+							],
+							["籌碼分析",
+								[
+									["法人持股", "javascript:chgURL('/z/zc/zcl/zcl.djhtm?a=" + sPID2 + "');"],
+									["融資融券", "javascript:chgURL('/z/zc/zcn/zcn.djhtm?a=" + sPID2 + "');"],
+									["主力進出", "javascript:chgURL('/z/zc/zco/zcobot.djhtm?a=" + sPID2 + "');"]
+								]
+							],
+							["技術分析",
+								[
+									["K線圖", "javascript:chgURL('/z/zc/zcw/zcw.djhtm?a=" + sPID2 + "');"],
+									["分價圖", "javascript:chgURL('/z/zc/zcw/zcwg/zcwg.djhtm?a=" + sPID2 + "');"]
+								]
+							]
+						]
+					]
+				];	
+			}
+			break;
+		case '6':	//公佈欄	
+			MenuArray = 
+			[
+				["公佈欄",
+					[
+						["信用交易表","javascript:chgURL('/z/ze/zea/zea.djhtm');"],
+						["除權除息表","javascript:chgURL('/z/ze/zeb/zeb.djhtm');"],
+						["營收盈餘表","javascript:chgURL('/z/ze/zen/zen.djhtm?a=1&b=0&c=1');"],
+						["股東會時間表","javascript:chgURL('/z/ze/zec/zec.djhtm');"],
+						["承銷公告","javascript:chgURL('/z/ze/zed/zed.djhtm');"],
+						["外資買賣超","javascript:chgURL('/z/ze/zee/zee.djhtm');"],
+						["自營商買賣超","javascript:chgURL('/z/ze/zef/zef.djhtm');"],
+						["自營商進出","javascript:chgURL('/z/ze/zep/zep.djhtm');"],
+						["上櫃法人彙總","javascript:chgURL('/z/ze/zek/zek.djhtm');"],
+						["行情表","javascript:chgURL('/z/ze/zeg/zeg.djhtm');"],
+						["盤後交易","javascript:chgURL('/z/ze/zem/zem.djhtm?a=Y&b=Y');"],
+						["新股上市","javascript:chgURL('/z/ze/zeh/zeh.djhtm');"],
+						["申報轉讓","javascript:chgURL('/z/ze/zei/zei.djhtm');"],
+						["理財行事曆","javascript:chgURL('/z/ze/zej/zej.djhtm');"],
+						["美國高科技股","javascript:chgURL('/z/ze/zel/zel.djhtm');"],
+						["全球指數走勢","javascript:chgURL('/z/ze/zeo/zeo.djhtm?cid=bot');"],
+						["原物料總表","javascript:chgURL('/z/ze/zeq/zeq.djhtm');"],
+						["DR行情表","javascript:chgURL('/z/ze/zer/zer.djhtm');"],
+						["投信買賣超","javascript:chgURL('/z/ze/zes/zes.djhtm');"]
+					]
+				]
+			];
+			break;	
+		case '7':  //新聞
+			MenuArray = 
+			[
+				["新聞",
+					[
+						["重大新聞", "javascript:chgURL('/z/zf/zf.djhtm?a=A&b=E');"],
+						["股市公告", "javascript:chgURL('/z/zf/zf.djhtm?a=I&b=E');"],
+						["國際財經", "javascript:chgURL('/z/zf/zf.djhtm?a=B&b=E');"],
+						["產業脈動", "javascript:chgURL('/z/zf/zf.djhtm?a=C&b=E');"],
+						["個股訊息", "javascript:chgURL('/z/zf/zf.djhtm?a=D&b=E');"],
+						["未上市股", "javascript:chgURL('/z/zf/zf.djhtm?a=E&b=E');"],
+						["國內總經", "javascript:chgURL('/z/zf/zf.djhtm?a=F&b=E');"],
+						["高科技股", "javascript:chgURL('/z/zf/zf.djhtm?a=G&b=E');"],
+						["新聞總表", "javascript:chgURL('/z/zf/zf.djhtm?a=H&b=E');"]
+					]
+				]
+			];
+			break;
+		case '8':  //智慧選股
+			MenuArray = 
+			[
+				["智慧選股",
+					[
+						["收盤價",
+							[
+								["漲幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=A');"],
+								["跌幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=AA');"],
+								["漲停表","javascript:chgURL('/z/zg/zg.djhtm?a=AB');"],
+								["跌停表","javascript:chgURL('/z/zg/zg.djhtm?a=AC');"]
+							]
+						],
+						["成交量",
+							[
+								["量大排行","javascript:chgURL('/z/zg/zg.djhtm?a=BE');"],
+								["量增排行","javascript:chgURL('/z/zg/zg.djhtm?a=B');"],
+								["量縮排行","javascript:chgURL('/z/zg/zg.djhtm?a=BA');"],
+								["量增幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=BB');"],
+								["量縮幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=BC');"],
+								["週轉率排行","javascript:chgURL('/z/zg/zg.djhtm?a=BD');"]
+							]
+						],
+						["成交值",
+							[	
+								["值大排行","javascript:chgURL('/z/zg/zg.djhtm?a=CD');"],
+								["值增排行","javascript:chgURL('/z/zg/zg.djhtm?a=C');"],
+								["值縮排行", "javascript:chgURL('/z/zg/zg.djhtm?a=CA');"],
+								["值增幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=CB');"],
+								["值縮幅排行","javascript:chgURL('/z/zg/zg.djhtm?a=CC');"]
+							]
+						],
+						["法人進出",
+							[	
+								["外資買超排行","javascript:chgURL('/z/zg/zg.djhtm?a=D');"],
+								["外資賣超排行","javascript:chgURL('/z/zg/zg.djhtm?a=DA');"],
+								["外資買賣超排行", "javascript:chgURL('/z/zg/zgk.djhtm?a=D');"],
+								["自營買超排行","javascript:chgURL('/z/zg/zg.djhtm?a=DB');"],
+								["自營賣超排行","javascript:chgURL('/z/zg/zg.djhtm?a=DC');"],
+								["自營買賣超排行","javascript:chgURL('/z/zg/zgk.djhtm?a=DB');"],
+								["投信買超排行", "javascript:chgURL('/z/zg/zg.djhtm?a=DD');"],
+								["投信賣超排行","javascript:chgURL('/z/zg/zg.djhtm?a=DE');"],
+								["投信買賣超排行","javascript:chgURL('/z/zg/zgk.djhtm?a=DD');"]
+							]
+						],
+						["信用交易",
+							[	
+								["融資增加排行","javascript:chgURL('/z/zg/zg.djhtm?a=E');"],
+								["融資減少排行","javascript:chgURL('/z/zg/zg.djhtm?a=EA');"],
+								["融券增加排行", "javascript:chgURL('/z/zg/zg.djhtm?a=EB');"],
+								["融券減少排行","javascript:chgURL('/z/zg/zg.djhtm?a=EC');"],
+								["資量比增排行","javascript:chgURL('/z/zg/zg.djhtm?a=ED');"],
+								["資量比減排行","javascript:chgURL('/z/zg/zg.djhtm?a=EE');"],
+								["券量比增排行", "javascript:chgURL('/z/zg/zg.djhtm?a=EF');"],
+								["券量比減排行","javascript:chgURL('/z/zg/zg.djhtm?a=EG');"],
+								["資券比排行","javascript:chgURL('/z/zg/zg.djhtm?a=EH');"],
+								["融資使用率排行", "javascript:chgURL('/z/zg/zg.djhtm?a=EI');"]
+							]
+						],
+						["主力進出",
+							[	
+								["買超排行","javascript:chgURL('/z/zg/zg.djhtm?a=F');"],
+								["賣超排行","javascript:chgURL('/z/zg/zg.djhtm?a=FA');"],
+								["買賣超排行", "javascript:chgURL('/z/zg/zgk.djhtm?a=F');"],
+								["券商進出排行","javascript:chgURL('/z/zg/zgb/zgb.djhtm');"]
+							]
+						]
+					]
+				]
+			];
+			break;
+		case '9':  // 大盤區
+			MenuArray = 
+			[
+				["產業區",
+					[
+						["景氣分類", "javascript:chgURL('/z/zh/zha/zha.djhtm');"],
+						["相關公司", "javascript:chgURL('/z/zh/zhc/zhc.djhtm?a=" + sPID2 + "&b=1');"],
+						["動態報導", "javascript:chgURL('/z/zh/zhf/zhf.djhtm?a=" + sPID2 + "&b=E&c=1');"],
+						["相關原物料", "javascript:chgURL('/z/zh/zhg/zhg.djhtm?a=" + sPID2 + "');"]
+					]
+				]
+			];
+			break;
+		case '10':	//產業區(一開始)
+			MenuArray =
+			[			
+				["產業區",
+					[
+						["所有產業","javascript:chgURL('/z/zh/zha/zha.djhtm');"]
+					]
+				]
+			];
+			break;
+		case '11': //股市首頁
+		default:
+			MenuArray = 
+			[
+				["金融行情查詢",
+					[
+						["全球指數走勢","javascript:chgURL('/z/ze/zeo/zeo.djhtm?cid=bot');"],
+						["全球投資快報","javascript:chgURL('/z/zc/invpress.djhtm');"]
+					]
+				],
+				["金融資訊查詢",
+					[
+						["理財行事曆", "javascript:chgURL('/z/ze/zej/zej.djhtm');"],
+						["除權除息查詢", "javascript:chgURL('/z/ze/zeb/zeb.djhtm');"],
+						["營收盈餘查詢", "javascript:chgURL('/z/ze/zen/zen.djhtm?a=1&b=0&c=1');"],
+						["原物料查詢", "javascript:chgURL('/z/ze/zeq/zeq.djhtm');"]
+					]
+				]
+			];
+			break;
+	}
+	GenLeftMenu();
+}
+ 
+//== 左邊選單組成 function ==
+function GenLeftMenu()
+{
+	var xx = '';
+	var sLen0,sLen1,sLen2,sLen3,sLen4;
+	var ct0,ct1,ct2,ct3,ct4;
+	var tmpData = '';
+	var tmpData1 = '';
+	var idx = 1;
+	var tmpSubID;
+	//alert(cute);
+	sLen0 = MenuArray.length;
+	for(ct0=0;ct0<sLen0;ct0++)
+	{
+		idx = 1;
+		//取得主標題
+		if ( ct0 == 0 )
+		{
+			xx = '<div class="LeftBlock_TOP">' + MenuArray[ct0][0] + '</div>' ;
+			xx = xx + '<div class="LeftBlock_Content">' ;
+		}
+		else
+		{
+			xx = '<div class="LMenu">' ;
+			xx = xx + '<div class="LeftBlock_Title">' + MenuArray[ct0][0] + '</div>' ;
+			xx = xx + '</div>' ;
+			xx = xx + '<div class="LM_Content">' ;
+			xx = xx + '	<div class="LM_Block_Content">' ;
+		}
+		
+		sLen1 = MenuArray[ct0].length;
+		for(ct1=1;ct1<sLen1;ct1++)
+		{	
+			sLen2 = MenuArray[ct0][ct1].length;
+			for(ct2=0;ct2<sLen2;ct2++)
+			{
+				sLen3 = MenuArray[ct0][ct1][ct2].length;
+				for(ct3=0;ct3<sLen3;ct3=ct3+2)
+				{	
+					tmpData = MenuArray[ct0][ct1][ct2][ct3];
+					tmpData1 = MenuArray[ct0][ct1][ct2][ct3+1];
+					if ( typeof(tmpData1) == 'object' )
+					{
+						tmpSubID = ct0 + '_' + ct1  + '_' + ct2 ;
+							
+						xx = xx + '<div class="ShowLSM"><a href="#" onmousedown="javascript:ShowSubMenu(\'' + tmpSubID + '\');">' + tmpData + '</a></div>' ;
+						xx = xx + '<div id="LSM_' + tmpSubID + '" style="display:none;">' ;
+						xx = xx + '	<div class="LSM">' ;
+						sLen4 = MenuArray[ct0][ct1][ct2][ct3+1].length;
+						for(ct4=0;ct4<sLen4;ct4++)
+						{
+							xx = xx + '	<a href="' + MenuArray[ct0][ct1][ct2][ct3+1][ct4][1] + '">' + MenuArray[ct0][ct1][ct2][ct3+1][ct4][0] +'</a>' ;
+						}
+						xx = xx + '	</div>' ;
+						xx = xx + '</div>' ;	
+						idx ++;				
+					}
+					else
+					{
+						xx = xx + '<a href="' + tmpData1 + '">' + tmpData + '</a>' ;
+					}	
+				}
+			}
+		}
+		if ( ct0 > 0 )
+			xx = xx + '	</div>' ;
+			
+		xx = xx + '</div>' ;
+		document.write (xx);
+	}
+}
+ 
+//-- 另開新視窗 --
+function sOpenNewWin(surl)
+{
+	var hWnd;
+	hWnd = window.open(surl, 'sNew1');
+	hWnd.focus();
+}
+ 
+//-->
+</script>
+</head>
+ 
+<body>
+<div class="LeftBlock">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr><td align="left" valign="top">
+	<SCRIPT LANGUAGE=javascript><!--
+		ChangeMenu(sPID);
+	//--></SCRIPT>
+</td></tr>
+<tr><td><img src="/CustomerPage/images/LeftBlock_Bottom.gif" border="0"></td></tr>
+</table>
+ 
+</div>
+ 
+</body>
+</html>
+
